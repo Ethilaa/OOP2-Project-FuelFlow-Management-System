@@ -10,7 +10,7 @@ A robust, multi-role desktop **Fuel & Station Management System** built with **C
 
 | Resource | Link |
 | :--- | :--- |
-| 📄 **Project Report (PDF)** | [FuelFlow Project Report.pdf](FuelFlow%20Project%20Report.pdf) \| [docs/Project_Report.pdf](docs/Project_Report.pdf) |
+| 📄 **Project Report (PDF)** | [FuelFlow Project Report.pdf](FuelFlow%20Project%20Report.pdf) |
 | 📐 **Database Schema (DDL)** | [schema.sql](schema.sql) |
 | 🗄️ **Full SQL Script (Schema + Seed)** | [FuelManagementDB.sql](FuelManagementDB.sql) \| [Database/FuelManagementDB.sql](Database/FuelManagementDB.sql) |
 
