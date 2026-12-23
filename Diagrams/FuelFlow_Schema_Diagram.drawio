@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T22:05:00.000Z" agent="FuelFlow" version="24.0.0" type="device">
+  <diagram id="schema-erd" name="Database Schema Diagram">
+    <mxGraphModel dx="1520" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="FuelManagementDB - Entity Relationship (Schema) Diagram (8 Tables)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="800" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Users -->
+        <mxCell id="tbl_users" value="&lt;b&gt;Users&lt;/b&gt;&lt;hr&gt;&lt;u&gt;UserId (PK)&lt;/u&gt;&lt;br&gt;FullName&lt;br&gt;Username (UQ)&lt;br&gt;Email&lt;br&gt;Phone&lt;br&gt;Password&lt;br&gt;Role (SuperAdmin/Admin/Customer)&lt;br&gt;IsActive&lt;br&gt;CreatedAt" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#EFF6FF;strokeColor=#0284C7;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="230" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Stations -->
+        <mxCell id="tbl_stations" value="&lt;b&gt;Stations&lt;/b&gt;&lt;hr&gt;&lt;u&gt;StationId (PK)&lt;/u&gt;&lt;br&gt;StationName&lt;br&gt;StationCode (UQ)&lt;br&gt;Address&lt;br&gt;City&lt;br&gt;Phone&lt;br&gt;OwnerAdminId (FK -&gt; Users)&lt;br&gt;PumpCount&lt;br&gt;PumpStatus (Active/Maint/Offline)&lt;br&gt;CreatedAt" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#ECFDF5;strokeColor=#16A34A;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="90" width="230" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- FuelTypes -->
+        <mxCell id="tbl_fuels" value="&lt;b&gt;FuelTypes&lt;/b&gt;&lt;hr&gt;&lt;u&gt;FuelTypeId (PK)&lt;/u&gt;&lt;br&gt;FuelName (UQ)&lt;br&gt;FuelCode (UQ)&lt;br&gt;Unit (Liter/Kg)&lt;br&gt;BasePrice&lt;br&gt;Description&lt;br&gt;IsActive" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="90" width="210" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- StationFuelInventory -->
+        <mxCell id="tbl_inv" value="&lt;b&gt;StationFuelInventory&lt;/b&gt;&lt;hr&gt;&lt;u&gt;InventoryId (PK)&lt;/u&gt;&lt;br&gt;StationId (FK -&gt; Stations)&lt;br&gt;FuelTypeId (FK -&gt; FuelTypes)&lt;br&gt;TankCapacity&lt;br&gt;CurrentStock&lt;br&gt;MinAlertLevel&lt;br&gt;SellingPrice&lt;br&gt;LastUpdated" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="90" width="230" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Vehicles -->
+        <mxCell id="tbl_vehicles" value="&lt;b&gt;Vehicles&lt;/b&gt;&lt;hr&gt;&lt;u&gt;VehicleId (PK)&lt;/u&gt;&lt;br&gt;CustomerId (FK -&gt; Users)&lt;br&gt;PlateNumber&lt;br&gt;VehicleType&lt;br&gt;BrandModel&lt;br&gt;PreferredFuelTypeId (FK)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="610" width="220" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- FuelOrders (Transaction) -->
+        <mxCell id="tbl_orders" value="&lt;b&gt;FuelOrders (Transaction)&lt;/b&gt;&lt;hr&gt;&lt;u&gt;OrderId (PK)&lt;/u&gt;&lt;br&gt;OrderNumber (UQ)&lt;br&gt;CustomerId (FK -&gt; Users)&lt;br&gt;StationId (FK -&gt; Stations)&lt;br&gt;FuelTypeId (FK -&gt; FuelTypes)&lt;br&gt;VehicleId (FK -&gt; Vehicles)&lt;br&gt;VehicleModel | PlateNumber&lt;br&gt;Quantity | UnitPrice | TotalAmount&lt;br&gt;PaymentMethod | PaymentStatus&lt;br&gt;OrderStatus | Notes | CreatedAt&lt;br&gt;ProcessedByAdminId (FK -&gt; Users)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="690" y="340" width="245" height="235" as="geometry" />
+        </mxCell>
+
+        <!-- OrderReviews -->
+        <mxCell id="tbl_reviews" value="&lt;b&gt;OrderReviews&lt;/b&gt;&lt;hr&gt;&lt;u&gt;ReviewId (PK)&lt;/u&gt;&lt;br&gt;OrderId (FK -&gt; FuelOrders)&lt;br&gt;CustomerId (FK -&gt; Users)&lt;br&gt;StationId (FK -&gt; Stations)&lt;br&gt;Rating (1-5)&lt;br&gt;Comment&lt;br&gt;CreatedAt" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FDF2F8;strokeColor=#DB2777;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="470" width="230" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- TankRefills -->
+        <mxCell id="tbl_refills" value="&lt;b&gt;TankRefills&lt;/b&gt;&lt;hr&gt;&lt;u&gt;RefillId (PK)&lt;/u&gt;&lt;br&gt;StationId (FK -&gt; Stations)&lt;br&gt;FuelTypeId (FK -&gt; FuelTypes)&lt;br&gt;SupplierName&lt;br&gt;QuantityAdded | TotalCost&lt;br&gt;RecordedByAdminId (FK -&gt; Users)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="190" width="230" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="r1" value="1:N (Owner)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16A34A;" edge="1" parent="1" source="tbl_users" target="tbl_stations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="1:N (Orders)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;fontStyle=1;" edge="1" parent="1" source="tbl_users" target="tbl_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;" edge="1" parent="1" source="tbl_users" target="tbl_vehicles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16A34A;" edge="1" parent="1" source="tbl_stations" target="tbl_inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;" edge="1" parent="1" source="tbl_fuels" target="tbl_inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;" edge="1" parent="1" source="tbl_stations" target="tbl_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;" edge="1" parent="1" source="tbl_fuels" target="tbl_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;" edge="1" parent="1" source="tbl_vehicles" target="tbl_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" value="1:1 (Review)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DB2777;fontStyle=1;" edge="1" parent="1" source="tbl_orders" target="tbl_reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;" edge="1" parent="1" source="tbl_inv" target="tbl_refills">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

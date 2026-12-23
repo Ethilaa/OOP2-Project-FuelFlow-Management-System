@@ -1,0 +1,26 @@
+# Build outputs
+bin/
+obj/
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio cache / user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.tmp
+
+# Keep only PDF report in repository
+*.docx
+~$*.docx
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
